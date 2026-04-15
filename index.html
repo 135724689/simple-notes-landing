@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Notes — the note app that just works</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d0d;
+      color: #e8e8e8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      width: 100%;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #1e1e1e;
+    }
+    .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #ffffff;
+    }
+    .logo span { color: #7c6af7; }
+
+    /* HERO */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1a1a2e;
+      border: 1px solid rgba(124, 106, 247, 0.5);
+      color: #a89ff7;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.4vw, 1.15rem);
+      color: #888;
+      line-height: 1.65;
+      margin-bottom: 48px;
+      max-width: 460px;
+    }
+
+    /* EMAIL FORM */
+    .form-wrap {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 460px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .form-wrap input[type="email"] {
+      flex: 1 1 220px;
+      background: #131313;
+      border: 1px solid #272727;
+      color: #e8e8e8;
+      font-size: 0.95rem;
+      padding: 13px 18px;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .form-wrap input[type="email"]::placeholder { color: #555; }
+    .form-wrap input[type="email"]:focus { border-color: #7c6af7; }
+
+    .btn {
+      background: #7c6af7;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:hover { background: #6a58e0; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: #555;
+    }
+
+    /* SUCCESS */
+    .success-msg {
+      display: none;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 10px;
+      padding: 14px 22px;
+      color: #4ade80;
+      font-size: 0.9rem;
+      font-weight: 500;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* BENEFITS */
+    .benefits {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 700px;
+      padding: 24px 24px 80px;
+    }
+
+    .card {
+      background: #111111;
+      border: 1px solid #1e1e1e;
+      border-radius: 16px;
+      padding: 30px 24px;
+      flex: 1 1 180px;
+      max-width: 210px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: rgba(124, 106, 247, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.8rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      width: 100%;
+      border-top: 1px solid #1a1a1a;
+      padding: 24px 32px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #444;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 480px) {
+      nav { padding: 16px 20px; }
+      .hero { padding: 56px 20px 36px; }
+      .benefits { padding: 16px 20px 60px; }
+      .card { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo"><span>&#9679;</span> Simple Notes</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="badge">Early Access</span>
+
+    <h1>Simple Notes &mdash;<br />the note app that<br />just works</h1>
+
+    <p class="subtitle">Free. Fast. Multi-device. No paywall. No bloat.</p>
+
+    <!-- FORM -->
+    <form class="form-wrap" id="hero-form" onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="your@email.com" required autocomplete="email" />
+      <button type="submit" class="btn" id="hero-btn">Get Early Access</button>
+    </form>
+
+    <div class="success-msg" id="hero-success">
+      You're on the list! We'll reach out when Simple Notes launches.
+    </div>
+
+    <p class="form-note">No spam. Unsubscribe anytime.</p>
+  </section>
+
+  <!-- BENEFITS -->
+  <div class="benefits">
+    <div class="card">
+      <span class="icon">&#9889;</span>
+      <h3>Radically Simple</h3>
+      <p>Open it, write, done. No setup, no folders, no friction.</p>
+    </div>
+    <div class="card">
+      <span class="icon">&#128247;</span>
+      <h3>Sync Everywhere</h3>
+      <p>Your notes follow you &mdash; phone, tablet, desktop, browser.</p>
+    </div>
+    <div class="card">
+      <span class="icon">&#128274;</span>
+      <h3>Always Free</h3>
+      <p>No premium tier. No locked features. Everything, for everyone.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Built by ANDREI &mdash; &copy; 2026
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('hero-form');
+      const btn = document.getElementById('hero-btn');
+      const success = document.getElementById('hero-success');
+
+      // Save to localStorage as backup
+      const email = e.target.querySelector('input[type="email"]').value;
+      const saved = JSON.parse(localStorage.getItem('sn_emails') || '[]');
+      saved.push({ email: email, ts: new Date().toISOString() });
+      localStorage.setItem('sn_emails', JSON.stringify(saved));
+
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
